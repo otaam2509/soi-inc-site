@@ -39,6 +39,7 @@
 - 流れ: 公式LINEのあいさつ → `/contact/` → 送信 → きっかけ別のお礼を表示 → 8秒後にTimeRexへ自動移動（採用=721d36be・ツイミル=2b3057e4）。`?service=recruit|tsuimiru` で相談サービスを選択済みにできる。
 - 本文 `src/pages/contact.html`、処理 `assets/js/contact-20261107.js`、見た目 `assets/css/contact-20261107.css`。回答の保存先はGoogleフォーム「ツイミル｜動画制作の相談・お見積もり申込」（info@soi-co-ltd.com・編集ID 1tnoPvcnSWH5NBBDL4L439mNybl4OgNc0mFitqpN29dI・Chromeでは u/3）。回答はメール通知でinfo@へ届く。
 - 回答の一覧はスプレッドシート「株式会社SOI 問い合わせ一覧」(1L6Sat5bm305IbrfDcKyCP2WOUebt_w8RCF5c7XoJ7h8・info@所有)。Chatwork通知は `../SOI問い合わせ通知/`(Vercel関数)。LINEのあいさつは「玉手志弥」「ツイミル」の両方から /contact/ へ案内。
+- **流入元(2026-11-26)**: DMなどで送るリンクに `?ref=` を付けると、どこから来たお客様か残る（例 `/contact/?service=tsuimiru&ref=ig-dm`）。決めてある値＝`ig-dm`(ツイミルのインスタDM)・`ig-soi`(SOIのインスタDM)・`x-dm`・`mail`。きっかけの選択肢も自動で選ばれる。記録先＝回答一覧の「流入元」列（旧LINE表示名の質問を改名・任意に変更。entry.1940385811は同じ）、Chatwork通知は「くわしく」の後ろ、GA4は inquiry_submit の ref。値を増やすときは JS の REF_LABEL / REF_SOURCE に1行足す。
 - **Googleフォームの質問や選択肢を変えたら、`contact-20261107.js` の ENTRY と HTML の value を必ず合わせる**（ずれると送信が記録されない）。no-corsで応答を読めないので、変更後は実際に1件送って回答に届くか確認する。
 
 ## コラム(記事)の足し方(2026-10-19〜)

@@ -41,7 +41,7 @@
   if (pre) pre.checked = true;
 
   // 流入元(どこから来たお客様か)。DMなどで送るリンクに ?ref=ig-dm のように付ける(2026-11-26)。
-  // 回答一覧では旧「LINE表示名」の列(entry.1940385811)に入る。Chatworkの通知では「くわしく」の後ろに付く。
+  // 回答一覧では「流入元」の列(entry.1940385811・旧LINE表示名・11/26改名し任意に)に入る。Chatworkの通知では「くわしく」の後ろに付く。
   var REF_LABEL = {'ig-dm': 'インスタDM(ツイミル)', 'ig-soi': 'インスタDM(SOI)', 'x-dm': 'XのDM', 'mail': 'メール'};
   var REF_SOURCE = {'ig-dm': 'Instagram', 'ig-soi': 'Instagram', 'x-dm': 'X(旧Twitter)', 'mail': 'メール・DM・お手紙'};
   var refKey = (q.get('ref') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40);
