@@ -40,6 +40,23 @@
   var pre = form.querySelector('input[name="service"][data-key="' + q.get('service') + '"]');
   if (pre) pre.checked = true;
 
+  // 流入元(どこから来たお客様か)。DMなどで送るリンクに ?ref=ig-dm のように付ける(2026-11-26)。
+  // 回答一覧では旧「LINE表示名」の列(entry.1940385811)に入る。Chatworkの通知では「くわしく」の後ろに付く。
+  var REF_LABEL = {'ig-dm': 'インスタDM(ツイミル)', 'ig-soi': 'インスタDM(SOI)', 'x-dm': 'XのDM', 'mail': 'メール'};
+  var REF_SOURCE = {'ig-dm': 'Instagram', 'ig-soi': 'Instagram', 'x-dm': 'X(旧Twitter)', 'mail': 'メール・DM・お手紙'};
+  var refKey = (q.get('ref') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40);
+  try {
+    if (refKey) sessionStorage.setItem('soi_ref', refKey);
+    else refKey = sessionStorage.getItem('soi_ref') || '';
+  } catch (_) {}
+  var refLabel = refKey ? (REF_LABEL[refKey] || refKey) : '';
+  var preSource = REF_SOURCE[refKey] && form.querySelector('input[name="source"][value="' + REF_SOURCE[refKey] + '"]');
+  if (preSource) {
+    preSource.checked = true;
+    document.getElementById('f-detail').hidden = false;
+    document.getElementById('detail-label').textContent = DETAIL_LABEL[preSource.value] || 'くわしく教えてください';
+  }
+
   form.addEventListener('change', function (ev) {
     if (ev.target.name === 'source') {
       setError(document.getElementById('f-source'), false);
@@ -90,11 +107,12 @@
     body.set(ENTRY.source, sourceInput.value);
     body.set(ENTRY.service, serviceInput.value);
     body.set(ENTRY.name, val('name'));
-    body.set(ENTRY.linename, val('linename') || '未記入');
+    body.set(ENTRY.linename, refLabel ? '流入元:' + refLabel : '未記入');
     body.set(ENTRY.message, val('message'));
     ['detail', 'email', 'company', 'url'].forEach(function (k) { if (val(k)) body.set(ENTRY[k], val(k)); });
     var notice = {source: sourceInput.value, service: serviceInput.value};
-    ['detail', 'name', 'company', 'email', 'linename', 'message', 'url'].forEach(function (k) { notice[k] = val(k); });
+    ['detail', 'name', 'company', 'email', 'message', 'url'].forEach(function (k) { notice[k] = val(k); });
+    if (refLabel) notice.detail = (notice.detail ? notice.detail + ' ／ ' : '') + '流入元：' + refLabel;
     submit.disabled = true;
     fail.hidden = true;
     submit.textContent = '送信しています…';
@@ -102,7 +120,7 @@
     fetch(FORM_URL, {method: 'POST', mode: 'no-cors', body: body}).then(function () {
       // 通知の失敗で申し込みを止めない。回答はGoogleフォームに残っている。
       fetch(NOTIFY_URL, {method: 'POST', headers: {'Content-Type': 'text/plain'}, body: JSON.stringify(notice), keepalive: true}).catch(function () {});
-      if (typeof window.gtag === 'function') window.gtag('event', 'inquiry_submit', {source: sourceInput.value, service: serviceInput.getAttribute('data-key')});
+      if (typeof window.gtag === 'function') window.gtag('event', 'inquiry_submit', {source: sourceInput.value, service: serviceInput.getAttribute('data-key'), ref: refKey || '(none)'});
       showThanks(sourceInput.value, serviceInput.getAttribute('data-key'));
     }).catch(function () {
       submit.disabled = false;
