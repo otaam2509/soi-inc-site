@@ -545,6 +545,8 @@ def build():
         }
         for k, v in repl.items():
             html_out = html_out.replace("{{" + k + "}}", v)
+        # 本文(content)の中の {{version}} は上の順番だと残るので、最後にもう一度埋める
+        html_out = html_out.replace("{{version}}", VERSION)
         html_out = re.sub(r"\{\{icon:(\w+)\}\}", lambda m: f'<svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#{m.group(1)}"/></svg>', html_out)
         dst = out_path(meta, src)
         dst.parent.mkdir(parents=True, exist_ok=True)
