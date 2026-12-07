@@ -85,6 +85,38 @@ CORPORATE_MENU = [
     ("事業紹介", "/#services"),
 ]
 
+MENU_SECTIONS = {
+    "/#services": ("services", "事業紹介", "認知から相談・予約までを支援する3つの事業", [
+        ("LINEマーケティング", LINE_PATH, [
+            ("構築・運用の支援内容", LINE_PATH + "#line-support"),
+            ("相談・予約の活用例", LINE_PATH + "#line-examples"),
+        ]),
+        ("SNSマーケティング", SNS_PATH, [
+            ("企画・撮影・投稿の支援内容", SNS_PATH + "#sns-support"),
+            ("目的別の投稿イメージ", SNS_PATH + "#sns-examples"),
+            ("SNS採用支援", "/recruit/"),
+        ]),
+        ("AI動画制作（ツイミル）", TSUIMIRU_PATH, [
+            ("制作サンプル", TSUIMIRU_PATH + "#works"),
+            ("相談から納品までの流れ", TSUIMIRU_PATH + "#flow"),
+        ]),
+    ]),
+    "/company/": ("company", "企業情報", "SOIの会社概要と、仕事をする理由", [
+        ("会社概要", "/company/#company", [("お問い合わせ", "/contact/")]),
+        ("企業理念", "/company/#philosophy", [("トップのメッセージ", "/#philosophy")]),
+        ("代表あいさつ", "/company/#about", [("コラムの編集方針", "/company/#editorial-policy")]),
+    ]),
+    "/#topics": ("topics", "トピックス", "SOIの取り組みと、制作・運用の記録", [
+        ("コラム一覧", "/column/", [("メディア出演", "/#media")]),
+        ("LINE・SNSの運用ノート", "/column/line-contact-measurement/", [
+            ("SNS運用の記録を残す", "/column/sns-keep-posting-ledger/"),
+        ]),
+        ("AI動画制作のノート", "/column/ai-image-video-hibiwa/", [
+            ("AI動画の品質を確認する", "/column/drama-ai-quality-check/"),
+        ]),
+    ]),
+}
+
 # コラムの分類(キー: 表示名, 関連サービスのパス, 関連サービス名)
 CATEGORIES = {
     "recruit": ("採用・求人", "/recruit/", "人材採用のSNS運用"),
@@ -199,12 +231,46 @@ def jsonld(meta, content):
     return '<script type="application/ld+json">\n' + json.dumps(data, ensure_ascii=False, indent=1) + "\n</script>"
 
 
-def menu_links(current, footer=False):
+def menu_link(name, href, current, css_class=""):
+    cur = ' aria-current="page"' if href == current else ""
+    classes = f' class="{css_class}"' if css_class else ""
+    return f'<a href="{href}"{classes}{cur}>{name}</a>'
+
+
+def menu_groups(groups, current):
+    out = []
+    for title, href, links in groups:
+        items = "".join(f'<li>{menu_link(name, path, current)}</li>' for name, path in links)
+        out.append(f'<div>{menu_link(title, href, current, "soi-panel-group-heading")}<ul>{items}</ul></div>')
+    return f'<div class="soi-panel-groups">{"".join(out)}</div>'
+
+
+def menu_links(current, footer=False, mobile=False):
     items = [("トップ", "/")] + MENU if footer else CORPORATE_MENU
     out = []
     for name, href in items:
-        cur = ' aria-current="page"' if href == current else ""
-        out.append(f'<a href="{href}"{cur}>{name}</a>')
+        if footer or href not in MENU_SECTIONS:
+            out.append(menu_link(name, href, current))
+            continue
+        key, title, _, groups = MENU_SECTIONS[href]
+        if mobile:
+            out.append(f'<details class="soi-mobile-group" name="soi-mobile-section"><summary>{title}</summary>'
+                       f'{menu_link(title + "をすべて見る", href, current, "soi-mobile-overview")}'
+                       f'{menu_groups(groups, current)}</details>')
+        else:
+            out.append(menu_link(name, href, current, "soi-menu-fallback"))
+            out.append(f'<button type="button" class="soi-menu-trigger" aria-expanded="false" '
+                       f'aria-controls="soi-panel-{key}" hidden>{title}</button>')
+    return "".join(out)
+
+
+def menu_panels(current):
+    out = []
+    for href, (key, title, description, groups) in MENU_SECTIONS.items():
+        out.append(f'<div class="soi-menu-panel" id="soi-panel-{key}" role="group" aria-label="{title}" hidden>'
+                   f'<div class="soi-panel-intro">{menu_link(title, href, current, "soi-panel-title")}'
+                   f'<p>{description}</p><a class="soi-panel-contact" href="/contact/">お問い合わせ</a></div>'
+                   f'{menu_groups(groups, current)}</div>')
     return "".join(out)
 
 
@@ -582,6 +648,8 @@ def build():
             "version": VERSION,
             "jsonld": "" if meta.get("noindex") else jsonld(meta, content),
             "nav": menu_links(meta["path"]),
+            "mobile_nav": menu_links(meta["path"], mobile=True),
+            "nav_panels": menu_panels(meta["path"]),
             "footnav": menu_links(meta["path"], footer=True),
             "mailto": mailto(meta.get("mail_service", "人材採用のSNS運用／AIショートドラマ")),
             "contact_text": contact_text,

@@ -12,28 +12,43 @@
       <div class="home-feature-art">
         <div class="home-feature-copy">
           <p class="home-label">代表・玉手志弥の人生のテーマ</p>
-          <h1 id="home-title"><span class="home-theme-lead">幸せな未来にするために</span><span class="home-theme-main">世の中の<br>常識を変える</span></h1>
+          <h1 id="home-title"><span class="home-theme-lead">幸せな未来にするために</span><span class="home-theme-main">世の中の<br><span class="headline-accent">常識を変える</span></span></h1>
         </div>
         <img class="home-feature-portrait" src="/assets/president.jpg" alt="株式会社SOI 代表取締役 玉手志弥" width="720" height="720" fetchpriority="high">
       </div>
       <a class="home-feature-deck" href="/line-marketing/">
-        <strong>LINEマーケティング</strong>
+        <strong class="headline-accent">LINEマーケティング</strong>
         <span>公式LINEの構築・運用の詳細を見る <span aria-hidden="true">↗</span></span>
       </a>
     </article>
 
-    <article class="home-feature-panel home-feature-line" id="feature-line" aria-labelledby="feature-line-title" hidden>
+    <article class="home-feature-panel home-feature-service" id="feature-line" aria-labelledby="feature-line-title" hidden>
       <div class="home-feature-art">
         <div class="home-feature-copy">
           <p class="home-label">主力事業 ／ LINEマーケティング</p>
-          <h2 id="feature-line-title">公式LINEを、<br>相談と予約の窓口に。</h2>
+          <h2 id="feature-line-title">公式LINEを、<br><span class="headline-accent">相談と予約</span>の窓口に。</h2>
           <p class="home-feature-lead">友だち追加から予約、来店後のフォローまで。公式LINEの構築から配信・運用改善まで支援します。</p>
         </div>
-        <img class="home-feature-line-image" src="/assets/line-reservation.webp" alt="" width="1500" height="1000">
+        <img class="home-feature-service-photo" src="/assets/line-reservation.webp" alt="" width="1500" height="1000">
       </div>
       <a class="home-feature-deck" href="/line-marketing/">
-        <strong>LINEマーケティング</strong>
+        <strong class="headline-accent">LINEマーケティング</strong>
         <span>支援内容と活用イメージを見る <span aria-hidden="true">↗</span></span>
+      </a>
+    </article>
+
+    <article class="home-feature-panel home-feature-service home-feature-sns" id="feature-sns" aria-labelledby="feature-sns-title" hidden>
+      <div class="home-feature-art">
+        <div class="home-feature-copy">
+          <p class="home-label">SNSマーケティング</p>
+          <h2 id="feature-sns-title">お店や会社を知る、<br><span class="headline-accent">最初のきっかけ</span>を。</h2>
+          <p class="home-feature-lead">商品の使い方や、働く人の声を短い動画に。企画・撮影・投稿から、反応を見た改善まで支援します。</p>
+        </div>
+        <img class="home-feature-service-photo" src="/assets/hero.jpg" alt="SNS用動画の撮影イメージ" width="1344" height="752" loading="lazy">
+      </div>
+      <a class="home-feature-deck" href="/sns-marketing/">
+        <strong class="headline-accent">SNSマーケティング</strong>
+        <span>支援内容と投稿の例を見る <span aria-hidden="true">↗</span></span>
       </a>
     </article>
 
@@ -41,7 +56,7 @@
       <div class="home-feature-art">
         <div class="home-feature-copy">
           <p class="home-label">AI動画制作 ／ ツイミル</p>
-          <h2 id="feature-film-title">その仕事の魅力を、<br>ひとつの場面から。</h2>
+          <h2 id="feature-film-title">その仕事の魅力を、<br><span class="headline-accent">ひとつの場面</span>から。</h2>
           <p class="home-feature-lead">商品を使う瞬間や、サービスが役立つ場面を短い動画に。見た人が、自分との接点を見つけるきっかけをつくります。</p>
         </div>
         <figure class="home-feature-sample">
@@ -53,8 +68,8 @@
         </figure>
       </div>
       <a class="home-feature-deck" href="/tsuimiru/">
-        <strong>商品が役立つ瞬間を、短い動画に。</strong>
-        <span>AI動画制作「ツイミル」の詳細を見る <span aria-hidden="true">↗</span></span>
+        <strong class="headline-accent">AI動画制作（ツイミル）</strong>
+        <span>制作内容とサンプルを見る <span aria-hidden="true">↗</span></span>
       </a>
     </article>
   </div>
@@ -66,7 +81,8 @@
     <div class="home-feature-chapters">
       <button type="button" aria-pressed="true" aria-controls="feature-purpose">SOIの原点</button>
       <button type="button" aria-label="LINEマーケティング" aria-pressed="false" aria-controls="feature-line"><span class="home-chapter-full">LINEマーケティング</span><span class="home-chapter-short" aria-hidden="true">LINE支援</span></button>
-      <button type="button" aria-pressed="false" aria-controls="feature-film">動画制作</button>
+      <button type="button" aria-label="SNSマーケティング" aria-pressed="false" aria-controls="feature-sns"><span class="home-chapter-full">SNSマーケティング</span><span class="home-chapter-short" aria-hidden="true">SNS支援</span></button>
+      <button type="button" aria-pressed="false" aria-controls="feature-film">AI動画制作</button>
     </div>
     <a class="home-feature-more" href="#topics">トピックス <span aria-hidden="true">↓</span></a>
   </div>
@@ -78,7 +94,7 @@
       <div>
         <p class="home-label">主力事業</p>
         <h2 id="line-marketing-title">LINEマーケティング</h2>
-        <p class="line-statement">公式LINEで、相談・予約・再来店まで。</p>
+        <p class="service-statement">公式LINEで、<span class="headline-accent">相談・予約・再来店</span>まで。</p>
         <p>SNSやWeb、店頭で知ってくれたお客さまが、料金や空き状況を確かめ、そのまま相談や予約へ進める流れをつくります。開設したばかりの公式LINEも、長く使ってきたアカウントもご相談いただけます。</p>
         <div class="home-line-action" id="flow">
           <a class="home-primary" href="/line-marketing/">LINEマーケティングの詳細を見る <span aria-hidden="true">↗</span></a>
