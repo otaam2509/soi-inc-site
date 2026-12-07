@@ -37,7 +37,6 @@ VERSION = hashlib.sha256(b"".join(p.read_bytes() for p in sorted((ROOT / "assets
 CORPORATE_VERSION = hashlib.sha256(b"".join(p.read_bytes() for p in CORPORATE_ASSETS)).hexdigest()[:12]
 LINE_PATH = "/line-marketing/"
 LINE_CONTACT = "/contact/?service=line#apply"
-CORPORATE_PATHS = {"/", LINE_PATH, "/contact/"}
 # 相談の窓口=サイトの申込フォーム(/contact/)→そのまま予約カレンダー(TimeRex)。2026-11-08 志弥指示で公式LINE経由をやめた
 # LINE_URL は llms 等の参照用に残すだけ。サイト上のボタンからは使わない
 LINE_URL = "https://lin.ee/TMkuCTn"  # LINE公式マネージャー「友だち追加用URL」(2026-10-20取得)
@@ -64,6 +63,7 @@ CONTACT_TEXT_DEFAULT = ("御社のサイトを拝見して、採用のSNS運用�
 
 # メニュー(表示名, パス)。ヘッダーとフッターで共通
 MENU = [
+    ("LINEマーケティング", LINE_PATH),
     ("採用SNS運用", "/recruit/"),
     ("AIショートドラマ", "/short-drama/"),
     ("ツイミル", "/tsuimiru/"),
@@ -73,10 +73,10 @@ MENU = [
 
 CORPORATE_MENU = [
     ("LINEマーケティング", LINE_PATH),
-    ("企業情報", "/#philosophy"),
+    ("企業情報", "/company/"),
     ("トピックス", "/#topics"),
     ("事業紹介", "/#services"),
-    ("制作事例", "/tsuimiru/#works"),
+    ("制作事例", "/short-drama/#works"),
 ]
 
 # コラムの分類(キー: 表示名, 関連サービスのパス, 関連サービス名)
@@ -192,10 +192,7 @@ def jsonld(meta, content):
 
 
 def menu_links(current, footer=False):
-    if footer:
-        items = [("トップ", "/")] + (CORPORATE_MENU[:1] if current in CORPORATE_PATHS else []) + MENU
-    else:
-        items = CORPORATE_MENU if current in CORPORATE_PATHS else MENU
+    items = [("トップ", "/")] + MENU if footer else CORPORATE_MENU
     out = []
     for name, href in items:
         cur = ' aria-current="page"' if href == current else ""
@@ -511,7 +508,7 @@ def build():
         content = content.replace("{{mocks}}", MOCKS)
         for key in CATEGORIES:
             content = content.replace("{{columns:" + key + "}}", article_cards([a for a in arts if a["category"] == key][:3]))
-        is_corporate = meta["path"] in CORPORATE_PATHS
+        is_corporate = not meta.get("standalone")
         offers_line = meta["path"] in {"/", LINE_PATH}
         is_contact = meta["path"] == "/contact/"
         use_tsuimiru_line = meta.get("contact_channel") == "tsuimiru_line" or meta["path"] == "/short-drama/"
@@ -554,10 +551,10 @@ def build():
             "header_cta_label": "LINEを相談" if offers_line else ("相談フォームへ" if is_contact else "相談する"),
             "header_cta_attrs": ' data-contact-service="line"' if offers_line else "",
             "corporate_styles": f'<link rel="stylesheet" href="/assets/css/corporate.css?v={CORPORATE_VERSION}">\n' if is_corporate else "",
-            "theme_color": "#f7f7f2" if is_corporate else "#090b0d",
+            "theme_color": "#f6faf4",
             "site_verification": '<meta name="msvalidate.01" content="2CEEE1AB3468FF6B339F1006A1F6DBF5">' if meta['path'] == '/' else '',
             "title": meta["title"],
-            "body_class": html.escape(meta.get("body_class", "soi-site"), quote=True),
+            "body_class": html.escape("soi-corporate " + meta.get("body_class", "soi-site"), quote=True),
             "og_title": meta.get("og_title", meta["title"]),
             "description": meta["description"],
             "url": SITE + meta["path"],
