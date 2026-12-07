@@ -70,10 +70,10 @@ MENU = [
 ]
 
 HOME_MENU = [
-    ("私たちの考え方", "/#philosophy"),
-    ("LINEマーケティング", "/#line-marketing"),
+    ("企業情報", "/#philosophy"),
     ("トピックス", "/#topics"),
-    ("会社概要", "/company/"),
+    ("事業紹介", "/#services"),
+    ("制作事例", "/tsuimiru/#works"),
 ]
 
 # コラムの分類(キー: 表示名, 関連サービスのパス, 関連サービス名)

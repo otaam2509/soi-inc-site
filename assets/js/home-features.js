@@ -10,6 +10,7 @@
   const features = selector.closest('.home-features');
   const stage = features.querySelector('.home-feature-stage');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const interval = 8500;
   let active = 0;
   let timer;
   let playing = !motion.matches;
@@ -28,11 +29,13 @@
 
   function schedule() {
     clearTimeout(timer);
-    if (!playing || !visible || document.hidden) return;
+    const running = playing && visible && !document.hidden;
+    features.classList.toggle('home-features-rotating', running);
+    if (!running) return;
     timer = setTimeout(() => {
       choose((active + 1) % buttons.length);
       schedule();
-    }, 8500);
+    }, interval);
   }
 
   function setPlaying(value) {
@@ -44,6 +47,7 @@
   }
 
   selector.hidden = false;
+  features.style.setProperty('--home-feature-duration', interval + 'ms');
   features.classList.add('home-features-ready');
   buttons.forEach((button, index) => button.addEventListener('click', () => {
     choose(index);
@@ -57,7 +61,7 @@
   });
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
+      visible = entry.intersectionRatio >= 0.45;
       schedule();
     }, {threshold: 0.45});
     observer.observe(stage);
