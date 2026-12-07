@@ -35,7 +35,9 @@ CORPORATE_ASSETS = (ROOT / "assets/css/corporate.css", ROOT / "assets/js/home-fe
 VERSION = hashlib.sha256(b"".join(p.read_bytes() for p in sorted((ROOT / "assets").rglob("*"))
                                  if p.suffix in {".css", ".js"} and p not in CORPORATE_ASSETS)).hexdigest()[:12]
 CORPORATE_VERSION = hashlib.sha256(b"".join(p.read_bytes() for p in CORPORATE_ASSETS)).hexdigest()[:12]
+LINE_PATH = "/line-marketing/"
 LINE_CONTACT = "/contact/?service=line#apply"
+CORPORATE_PATHS = {"/", LINE_PATH, "/contact/"}
 # 相談の窓口=サイトの申込フォーム(/contact/)→そのまま予約カレンダー(TimeRex)。2026-11-08 志弥指示で公式LINE経由をやめた
 # LINE_URL は llms 等の参照用に残すだけ。サイト上のボタンからは使わない
 LINE_URL = "https://lin.ee/TMkuCTn"  # LINE公式マネージャー「友だち追加用URL」(2026-10-20取得)
@@ -69,7 +71,8 @@ MENU = [
     ("会社概要", "/company/"),
 ]
 
-HOME_MENU = [
+CORPORATE_MENU = [
+    ("LINEマーケティング", LINE_PATH),
     ("企業情報", "/#philosophy"),
     ("トピックス", "/#topics"),
     ("事業紹介", "/#services"),
@@ -143,7 +146,7 @@ def jsonld(meta, content):
     if meta["path"] == "/":
         org["description"] = meta["description"]
         org["hasOfferCatalog"] = {"@type": "OfferCatalog", "name": "サービス", "itemListElement": [
-            {"@type": "Offer", "itemOffered": {"@id": SITE + "/#line-marketing"}},
+            {"@type": "Offer", "itemOffered": {"@id": SITE + LINE_PATH + "#service"}},
             {"@type": "Offer", "itemOffered": {"@id": SITE + "/recruit/#service"}},
             {"@type": "Offer", "itemOffered": {"@id": SITE + "/short-drama/#service"}}]}
     graph = [org, {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": "株式会社SOI",
@@ -157,11 +160,6 @@ def jsonld(meta, content):
                                                    "url": SITE + a["path"], "name": a["title"]}
                                                   for i, a in enumerate(meta["article_list"])]}
     graph.append(page)
-    if meta["path"] == "/":
-        graph.append({"@type": "Service", "@id": SITE + "/#line-marketing",
-                      "name": "LINEマーケティング", "url": SITE + "/#line-marketing",
-                      "provider": {"@id": SITE + "/#org"},
-                      "description": "企業向けの公式LINEの導線設計・運用。SNSから相談・予約へ進む流れを設計します。"})
     if meta["path"] == "/company/":
         graph.append({"@type": "Person", "@id": SITE + "/company/#about", "name": "玉手志弥",
                       "alternateName": "Yukiya Tamate", "jobTitle": "代表取締役・フォトグラファー",
@@ -194,9 +192,10 @@ def jsonld(meta, content):
 
 
 def menu_links(current, footer=False):
-    items = HOME_MENU if current == "/" and not footer else MENU
     if footer:
-        items = [("トップ", "/")] + items
+        items = [("トップ", "/")] + (CORPORATE_MENU[:1] if current in CORPORATE_PATHS else []) + MENU
+    else:
+        items = CORPORATE_MENU if current in CORPORATE_PATHS else MENU
     out = []
     for name, href in items:
         cur = ' aria-current="page"' if href == current else ""
@@ -512,12 +511,16 @@ def build():
         content = content.replace("{{mocks}}", MOCKS)
         for key in CATEGORIES:
             content = content.replace("{{columns:" + key + "}}", article_cards([a for a in arts if a["category"] == key][:3]))
-        is_home = meta["path"] == "/"
+        is_corporate = meta["path"] in CORPORATE_PATHS
+        offers_line = meta["path"] in {"/", LINE_PATH}
+        is_contact = meta["path"] == "/contact/"
         use_tsuimiru_line = meta.get("contact_channel") == "tsuimiru_line" or meta["path"] == "/short-drama/"
-        if is_home:
-            contact_heading = "LINE活用について、ご相談ください。"
-            contact_text = "公式LINEをこれから始めたい方も、配信や予約の流れを見直したい方も。いま困っていることからお聞かせください。"
-            contact_actions = f'<a class="cta cta-line" href="{LINE_CONTACT}" data-track="form" data-contact-service="line">LINE活用を相談する <span aria-hidden="true">↗</span></a><a class="cta ghost" href="/contact/">その他のご相談</a>'
+        if offers_line:
+            contact_heading = "LINEの構築・運用をご相談ください。"
+            contact_text = "公式LINEの開設も、配信や予約の見直しも。現在の集客や運用を伺い、どこから整えるかを一緒に整理します。"
+            contact_actions = f'<a class="cta cta-line" href="{LINE_CONTACT}" data-track="form" data-contact-service="line">LINEの構築・運用を相談する <span aria-hidden="true">↗</span></a>'
+            if meta["path"] == "/":
+                contact_actions += '<a class="cta ghost" href="/contact/">その他のご相談</a>'
             contact_note = "フォーム送信後、オンライン相談の日程をそのまま選べます。"
         elif meta.get("contact_channel") == "service_choice":
             contact_heading = meta.get("contact_heading", "目的に合う窓口へ、ご相談ください")
@@ -535,8 +538,10 @@ def build():
             contact_actions = f'<a class="cta cta-line" href="/contact/?service=recruit" data-track="form" data-contact-service="recruit">{{{{icon:chat}}}}相談を申し込む</a><a class="cta ghost" href="{mailto(meta.get("mail_service", "人材採用のSNS運用／AIショートドラマ"))}" data-track="mail">メールで相談する</a>'
             contact_note = '1分ほどのフォームに答えると、そのままオンライン面談の日程を選べます。<br>メールの場合は info@soi-co-ltd.com へ'
         # 上部の「相談する」=申込フォームへ直行(2026-11-08 志弥指示)。ページに合わせてサービスを選んだ状態で開く
-        if is_home:
+        if offers_line:
             header_cta = LINE_CONTACT
+        elif is_contact:
+            header_cta = "#apply"
         elif use_tsuimiru_line:
             header_cta = "/contact/?service=tsuimiru"
         elif meta["path"].startswith("/recruit"):
@@ -546,10 +551,10 @@ def build():
         html_out = content if meta.get("standalone") else layout
         repl = {
             "header_cta": header_cta,
-            "header_cta_label": "LINE活用を相談" if is_home else "相談する",
-            "header_cta_attrs": ' data-contact-service="line"' if is_home else "",
-            "corporate_styles": f'<link rel="stylesheet" href="/assets/css/corporate.css?v={CORPORATE_VERSION}">\n' if meta["path"] in {"/", "/contact/"} else "",
-            "theme_color": "#f7f7f2" if meta["path"] in {"/", "/contact/"} else "#090b0d",
+            "header_cta_label": "LINEを相談" if offers_line else ("相談フォームへ" if is_contact else "相談する"),
+            "header_cta_attrs": ' data-contact-service="line"' if offers_line else "",
+            "corporate_styles": f'<link rel="stylesheet" href="/assets/css/corporate.css?v={CORPORATE_VERSION}">\n' if is_corporate else "",
+            "theme_color": "#f7f7f2" if is_corporate else "#090b0d",
             "site_verification": '<meta name="msvalidate.01" content="2CEEE1AB3468FF6B339F1006A1F6DBF5">' if meta['path'] == '/' else '',
             "title": meta["title"],
             "body_class": html.escape(meta.get("body_class", "soi-site"), quote=True),

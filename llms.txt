@@ -15,7 +15,7 @@
 
 ## サービス
 
-- [LINEマーケティング](https://soi-co-ltd.com/#line-marketing): 公式LINEの導線設計・運用。SNSやWebサイトで知ってもらうところから、相談・予約・再来店につながる案内まで支援する。[LINE活用の相談](https://soi-co-ltd.com/contact/?service=line#apply)は、申込フォーム送信後にオンライン相談の日程を選択可能。
+- [LINEマーケティング](https://soi-co-ltd.com/line-marketing/): 公式LINEの構築、リッチメニュー、相談・予約の導線設計、配信、来店後のフォロー、計測と運用改善を支援する。[LINE活用の相談](https://soi-co-ltd.com/contact/?service=line#apply)は、申込フォーム送信後にオンライン相談の日程を選択可能。
 
 - [ツイミル｜AI動画制作・SNS広告・ショートドラマ](https://soi-co-ltd.com/tsuimiru/): 株式会社SOIが運営。商品・サービス・人・会社の選ばれる理由を、購入・予約・問い合わせにつなげる動画に。制作サンプル4本を掲載。相談は申込フォーム https://soi-co-ltd.com/contact/?service=tsuimiru から。回答後に空き日時から30分のオンライン相談を予約可能。予約確認・Google Meetの参加URL・前日のリマインドはメールで通知。
 
