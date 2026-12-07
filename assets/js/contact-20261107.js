@@ -68,8 +68,8 @@
 
   function validate() {
     var checks = [
-      ['f-source', !!checked('source')], ['f-service', !!checked('service')], ['f-name', !!val('name')],
-      ['f-contact', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email'))], ['f-message', !!val('message')]
+      ['f-name', !!val('name')], ['f-contact', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email'))],
+      ['f-message', !!val('message')], ['f-service', !!checked('service')], ['f-source', !!checked('source')]
     ];
     var first = null;
     checks.forEach(function (c) {

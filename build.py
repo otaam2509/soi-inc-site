@@ -31,8 +31,11 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parent
 SITE = "https://soi-co-ltd.com"
 # Invalidate cached styles/scripts even when multiple releases occur on the same day.
+CORPORATE_ASSETS = (ROOT / "assets/css/corporate.css", ROOT / "assets/js/home-features.js")
 VERSION = hashlib.sha256(b"".join(p.read_bytes() for p in sorted((ROOT / "assets").rglob("*"))
-                                 if p.suffix in {".css", ".js"})).hexdigest()[:12]
+                                 if p.suffix in {".css", ".js"} and p not in CORPORATE_ASSETS)).hexdigest()[:12]
+CORPORATE_VERSION = hashlib.sha256(b"".join(p.read_bytes() for p in CORPORATE_ASSETS)).hexdigest()[:12]
+LINE_CONTACT = "/contact/?service=line#apply"
 # 相談の窓口=サイトの申込フォーム(/contact/)→そのまま予約カレンダー(TimeRex)。2026-11-08 志弥指示で公式LINE経由をやめた
 # LINE_URL は llms 等の参照用に残すだけ。サイト上のボタンからは使わない
 LINE_URL = "https://lin.ee/TMkuCTn"  # LINE公式マネージャー「友だち追加用URL」(2026-10-20取得)
@@ -63,6 +66,13 @@ MENU = [
     ("AIショートドラマ", "/short-drama/"),
     ("ツイミル", "/tsuimiru/"),
     ("コラム", "/column/"),
+    ("会社概要", "/company/"),
+]
+
+HOME_MENU = [
+    ("私たちの考え方", "/#philosophy"),
+    ("LINEマーケティング", "/#line-marketing"),
+    ("トピックス", "/#topics"),
     ("会社概要", "/company/"),
 ]
 
@@ -131,7 +141,9 @@ def jsonld(meta, content):
         org["description"] = meta["org_description"]
         org["knowsAbout"] = [k for k in org["knowsAbout"] if "AI" not in k]
     if meta["path"] == "/":
+        org["description"] = meta["description"]
         org["hasOfferCatalog"] = {"@type": "OfferCatalog", "name": "サービス", "itemListElement": [
+            {"@type": "Offer", "itemOffered": {"@id": SITE + "/#line-marketing"}},
             {"@type": "Offer", "itemOffered": {"@id": SITE + "/recruit/#service"}},
             {"@type": "Offer", "itemOffered": {"@id": SITE + "/short-drama/#service"}}]}
     graph = [org, {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": "株式会社SOI",
@@ -145,6 +157,11 @@ def jsonld(meta, content):
                                                    "url": SITE + a["path"], "name": a["title"]}
                                                   for i, a in enumerate(meta["article_list"])]}
     graph.append(page)
+    if meta["path"] == "/":
+        graph.append({"@type": "Service", "@id": SITE + "/#line-marketing",
+                      "name": "LINEマーケティング", "url": SITE + "/#line-marketing",
+                      "provider": {"@id": SITE + "/#org"},
+                      "description": "企業向けの公式LINEの導線設計・運用。SNSから相談・予約へ進む流れを設計します。"})
     if meta["path"] == "/company/":
         graph.append({"@type": "Person", "@id": SITE + "/company/#about", "name": "玉手志弥",
                       "alternateName": "Yukiya Tamate", "jobTitle": "代表取締役・フォトグラファー",
@@ -177,7 +194,7 @@ def jsonld(meta, content):
 
 
 def menu_links(current, footer=False):
-    items = list(MENU)
+    items = HOME_MENU if current == "/" and not footer else MENU
     if footer:
         items = [("トップ", "/")] + items
     out = []
@@ -495,8 +512,14 @@ def build():
         content = content.replace("{{mocks}}", MOCKS)
         for key in CATEGORIES:
             content = content.replace("{{columns:" + key + "}}", article_cards([a for a in arts if a["category"] == key][:3]))
+        is_home = meta["path"] == "/"
         use_tsuimiru_line = meta.get("contact_channel") == "tsuimiru_line" or meta["path"] == "/short-drama/"
-        if meta.get("contact_channel") == "service_choice":
+        if is_home:
+            contact_heading = "LINE活用について、ご相談ください。"
+            contact_text = "公式LINEをこれから始めたい方も、配信や予約の流れを見直したい方も。いま困っていることからお聞かせください。"
+            contact_actions = f'<a class="cta cta-line" href="{LINE_CONTACT}" data-track="form" data-contact-service="line">LINE活用を相談する <span aria-hidden="true">↗</span></a><a class="cta ghost" href="/contact/">その他のご相談</a>'
+            contact_note = "フォーム送信後、オンライン相談の日程をそのまま選べます。"
+        elif meta.get("contact_channel") == "service_choice":
             contact_heading = meta.get("contact_heading", "目的に合う窓口へ、ご相談ください")
             contact_text = meta.get("contact_text", CONTACT_TEXT_DEFAULT)
             contact_actions = f'<a class="contact-choice" href="/contact/?service=recruit" data-track="form" data-contact-service="recruit"><small>SNS採用代行・採用動画制作</small><strong>採用について相談する <span aria-hidden="true">↗</span></strong></a><a class="contact-choice choice-film" data-contact-service="tsuimiru" href="/contact/?service=tsuimiru" data-track="form"><small>商品・サービスの動画制作</small><strong>ツイミルに相談する <span aria-hidden="true">↗</span></strong></a>'
@@ -512,7 +535,9 @@ def build():
             contact_actions = f'<a class="cta cta-line" href="/contact/?service=recruit" data-track="form" data-contact-service="recruit">{{{{icon:chat}}}}相談を申し込む</a><a class="cta ghost" href="{mailto(meta.get("mail_service", "人材採用のSNS運用／AIショートドラマ"))}" data-track="mail">メールで相談する</a>'
             contact_note = '1分ほどのフォームに答えると、そのままオンライン面談の日程を選べます。<br>メールの場合は info@soi-co-ltd.com へ'
         # 上部の「相談する」=申込フォームへ直行(2026-11-08 志弥指示)。ページに合わせてサービスを選んだ状態で開く
-        if use_tsuimiru_line:
+        if is_home:
+            header_cta = LINE_CONTACT
+        elif use_tsuimiru_line:
             header_cta = "/contact/?service=tsuimiru"
         elif meta["path"].startswith("/recruit"):
             header_cta = "/contact/?service=recruit"
@@ -521,6 +546,10 @@ def build():
         html_out = content if meta.get("standalone") else layout
         repl = {
             "header_cta": header_cta,
+            "header_cta_label": "LINE活用を相談" if is_home else "相談する",
+            "header_cta_attrs": ' data-contact-service="line"' if is_home else "",
+            "corporate_styles": f'<link rel="stylesheet" href="/assets/css/corporate.css?v={CORPORATE_VERSION}">\n' if meta["path"] in {"/", "/contact/"} else "",
+            "theme_color": "#f7f7f2" if meta["path"] in {"/", "/contact/"} else "#090b0d",
             "site_verification": '<meta name="msvalidate.01" content="2CEEE1AB3468FF6B339F1006A1F6DBF5">' if meta['path'] == '/' else '',
             "title": meta["title"],
             "body_class": html.escape(meta.get("body_class", "soi-site"), quote=True),
@@ -546,7 +575,8 @@ def build():
         for k, v in repl.items():
             html_out = html_out.replace("{{" + k + "}}", v)
         # 本文(content)の中の {{version}} は上の順番だと残るので、最後にもう一度埋める
-        html_out = html_out.replace("{{version}}", VERSION)
+        html_out = html_out.replace("{{version}}", VERSION).replace("{{corporate_version}}", CORPORATE_VERSION)
+        html_out = html_out.replace("{{line_contact}}", LINE_CONTACT)
         html_out = re.sub(r"\{\{icon:(\w+)\}\}", lambda m: f'<svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#{m.group(1)}"/></svg>', html_out)
         dst = out_path(meta, src)
         dst.parent.mkdir(parents=True, exist_ok=True)

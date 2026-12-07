@@ -26,13 +26,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=428b2cd41c89">
-<link rel="stylesheet" href="/assets/css/creative-20261103.css?v=428b2cd41c89">
-<link rel="stylesheet" href="/assets/css/articles-20261103.css?v=428b2cd41c89">
-<link rel="stylesheet" href="/assets/css/refine-20261103.css?v=428b2cd41c89">
-<link rel="stylesheet" href="/assets/css/journal-20261103.css?v=428b2cd41c89">
-<link rel="stylesheet" href="/assets/css/contact-20261107.css?v=428b2cd41c89">
-<meta name="theme-color" content="#090b0d">
+<link rel="stylesheet" href="/assets/css/site.css?v=8de4a4573ce0">
+<link rel="stylesheet" href="/assets/css/creative-20261103.css?v=8de4a4573ce0">
+<link rel="stylesheet" href="/assets/css/articles-20261103.css?v=8de4a4573ce0">
+<link rel="stylesheet" href="/assets/css/refine-20261103.css?v=8de4a4573ce0">
+<link rel="stylesheet" href="/assets/css/journal-20261103.css?v=8de4a4573ce0">
+<link rel="stylesheet" href="/assets/css/contact-20261107.css?v=8de4a4573ce0">
+<link rel="stylesheet" href="/assets/css/corporate.css?v=d9447c54a159">
+<meta name="theme-color" content="#f7f7f2">
 <!-- Google Analytics(GA4・info@soi-co-ltd.com のアカウント) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-GR6X7ZXK0D"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-GR6X7ZXK0D');</script>
@@ -160,39 +161,7 @@
   </aside>
 
   <form id="apply-form" class="apply-form" novalidate>
-    <fieldset class="field" id="f-source">
-      <legend>当社を知ったきっかけ <em>必須</em></legend>
-      <div class="chips">
-        <label><input type="radio" name="source" value="ホリエモンチャンネル"><span>ホリエモンチャンネル</span></label>
-        <label><input type="radio" name="source" value="YouTube"><span>YouTube（上記以外）</span></label>
-        <label><input type="radio" name="source" value="Instagram"><span>Instagram</span></label>
-        <label><input type="radio" name="source" value="TikTok"><span>TikTok</span></label>
-        <label><input type="radio" name="source" value="X(旧Twitter)"><span>X（旧Twitter）</span></label>
-        <label><input type="radio" name="source" value="Google検索・ホームページ"><span>Google検索・ホームページ</span></label>
-        <label><input type="radio" name="source" value="ChatGPTなどのAI"><span>ChatGPTなどのAI</span></label>
-        <label><input type="radio" name="source" value="ご紹介"><span>ご紹介</span></label>
-        <label><input type="radio" name="source" value="メール・DM・お手紙"><span>メール・DM・お手紙</span></label>
-        <label><input type="radio" name="source" value="その他"><span>その他</span></label>
-      </div>
-      <p class="err" hidden>きっかけを1つお選びください。</p>
-    </fieldset>
-
-    <div class="field" id="f-detail" hidden>
-      <label for="detail"><span id="detail-label">くわしく教えてください</span> <small>任意</small></label>
-      <input id="detail" name="detail" type="text" maxlength="200" autocomplete="off">
-    </div>
-
-    <fieldset class="field" id="f-service">
-      <legend>ご相談のサービス <em>必須</em></legend>
-      <div class="chips">
-        <label><input type="radio" name="service" value="AI動画制作（ツイミル）" data-key="tsuimiru"><span>AIショートドラマ・AI動画制作（ツイミル）</span></label>
-        <label><input type="radio" name="service" value="公式LINEの導線設計" data-key="line"><span>公式LINEの導線設計</span></label>
-        <label><input type="radio" name="service" value="人材採用のSNS運用・採用動画" data-key="recruit"><span>人材採用のSNS運用・採用動画</span></label>
-        <label><input type="radio" name="service" value="まだ決めていない" data-key="undecided"><span>まだ決めていない</span></label>
-      </div>
-      <p class="err" hidden>ご相談のサービスをお選びください。</p>
-    </fieldset>
-
+    <p class="apply-line-context"><strong>LINEマーケティングのご相談</strong><span>公式LINEの開設や、いまの配信・予約の見直しからお聞かせください。</span></p>
     <div class="field-row">
       <div class="field" id="f-name">
         <label for="name">お名前 <em>必須</em></label>
@@ -222,6 +191,39 @@
       <input id="url" name="url" type="url" maxlength="300" inputmode="url" autocomplete="url">
     </div>
 
+    <fieldset class="field" id="f-service">
+      <legend>ご相談のサービス <em>必須</em></legend>
+      <div class="chips">
+        <label><input type="radio" name="service" value="AI動画制作（ツイミル）" data-key="tsuimiru"><span>AIショートドラマ・AI動画制作（ツイミル）</span></label>
+        <label><input type="radio" name="service" value="公式LINEの導線設計" data-key="line"><span>公式LINEの導線設計</span></label>
+        <label><input type="radio" name="service" value="人材採用のSNS運用・採用動画" data-key="recruit"><span>人材採用のSNS運用・採用動画</span></label>
+        <label><input type="radio" name="service" value="まだ決めていない" data-key="undecided"><span>まだ決めていない</span></label>
+      </div>
+      <p class="err" hidden>ご相談のサービスをお選びください。</p>
+    </fieldset>
+
+    <fieldset class="field" id="f-source">
+      <legend>当社を知ったきっかけ <em>必須</em></legend>
+      <div class="chips">
+        <label><input type="radio" name="source" value="ホリエモンチャンネル"><span>ホリエモンチャンネル</span></label>
+        <label><input type="radio" name="source" value="YouTube"><span>YouTube（上記以外）</span></label>
+        <label><input type="radio" name="source" value="Instagram"><span>Instagram</span></label>
+        <label><input type="radio" name="source" value="TikTok"><span>TikTok</span></label>
+        <label><input type="radio" name="source" value="X(旧Twitter)"><span>X（旧Twitter）</span></label>
+        <label><input type="radio" name="source" value="Google検索・ホームページ"><span>Google検索・ホームページ</span></label>
+        <label><input type="radio" name="source" value="ChatGPTなどのAI"><span>ChatGPTなどのAI</span></label>
+        <label><input type="radio" name="source" value="ご紹介"><span>ご紹介</span></label>
+        <label><input type="radio" name="source" value="メール・DM・お手紙"><span>メール・DM・お手紙</span></label>
+        <label><input type="radio" name="source" value="その他"><span>その他</span></label>
+      </div>
+      <p class="err" hidden>きっかけを1つお選びください。</p>
+    </fieldset>
+
+    <div class="field" id="f-detail" hidden>
+      <label for="detail"><span id="detail-label">くわしく教えてください</span> <small>任意</small></label>
+      <input id="detail" name="detail" type="text" maxlength="200" autocomplete="off">
+    </div>
+
     <p class="apply-privacy">ご入力いただいた内容は、ご相談への対応のために利用します。<a href="/privacy/">プライバシーポリシー</a></p>
     <button class="cta apply-submit" type="submit">送信して日程を選ぶ</button>
     <p class="err" id="submit-error" hidden>送信できませんでした。通信環境をご確認のうえ、もう一度お試しください。うまくいかない場合は info@soi-co-ltd.com へご連絡ください。</p>
@@ -236,7 +238,7 @@
     <p class="apply-note">Google Meetの参加URLは、予約完了メールでお届けします。</p>
   </div>
 </div></section>
-<script src="/assets/js/contact-20261107.js?v=428b2cd41c89" defer></script>
+<script src="/assets/js/contact-20261107.js?v=8de4a4573ce0" defer></script>
 
 <section id="contact" class="cta-band"><div class="wrap">
   <div class="kicker"><span class="en">Contact</span>お問い合わせ</div>
@@ -256,9 +258,9 @@
     <span class="copy">© SOI CO.,LTD</span>
   </div>
 </div></footer>
-<script src="/assets/js/site.js?v=428b2cd41c89" defer></script>
-<script src="/assets/js/measurement.js?v=428b2cd41c89" defer></script>
-<script src="/assets/js/creative-20261103.js?v=428b2cd41c89" defer></script>
-<script src="/assets/js/journal-20261103.js?v=428b2cd41c89" defer></script>
+<script src="/assets/js/site.js?v=8de4a4573ce0" defer></script>
+<script src="/assets/js/measurement.js?v=8de4a4573ce0" defer></script>
+<script src="/assets/js/creative-20261103.js?v=8de4a4573ce0" defer></script>
+<script src="/assets/js/journal-20261103.js?v=8de4a4573ce0" defer></script>
 </body>
 </html>

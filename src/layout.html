@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="/assets/css/refine-20261103.css?v={{version}}">
 <link rel="stylesheet" href="/assets/css/journal-20261103.css?v={{version}}">
 <link rel="stylesheet" href="/assets/css/contact-20261107.css?v={{version}}">
-<meta name="theme-color" content="#090b0d">
+{{corporate_styles}}<meta name="theme-color" content="{{theme_color}}">
 <!-- Google Analytics(GA4・info@soi-co-ltd.com のアカウント) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id={{ga_id}}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','{{ga_id}}');</script>
@@ -42,7 +42,7 @@
 <a class="skip" href="#main">本文へ移動</a>
 <nav aria-label="メインメニュー"><div class="wrap">
   <a class="logo" href="/" aria-label="株式会社SOI トップへ">SOI<small>株式会社SOI</small></a>
-  <div class="links"><span class="menu">{{nav}}</span><a class="btn" href="{{header_cta}}" data-track="form">相談する <span aria-hidden="true">↗</span></a><button class="soi-menu-toggle" type="button" aria-controls="soi-mobile-menu" aria-expanded="false" aria-label="メニューを開く"><span></span><span></span></button></div>
+  <div class="links"><span class="menu">{{nav}}</span><a class="btn" href="{{header_cta}}" data-track="form"{{header_cta_attrs}}>{{header_cta_label}} <span aria-hidden="true">↗</span></a><button class="soi-menu-toggle" type="button" aria-controls="soi-mobile-menu" aria-expanded="false" aria-label="メニューを開く"><span></span><span></span></button></div>
 </div>
 <div class="subnav" id="soi-mobile-menu" hidden>{{nav}}</div></nav>
 

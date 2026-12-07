@@ -1,7 +1,7 @@
 <!--page {
   "path": "/contact/",
   "body_class": "soi-site soi-contact-page",
-  "updated": "2026-11-07",
+  "updated": "2026-12-07",
   "crumb": "ご相談・お申し込み",
   "title": "ご相談・お申し込み｜株式会社SOI",
   "description": "株式会社SOIへのご相談・お申し込みフォームです。AIショートドラマ（ツイミル）、公式LINEの導線設計、人材採用のSNS運用について、1分ほどの入力でオンライン相談の日程まで進めます。"
@@ -26,39 +26,7 @@
   </aside>
 
   <form id="apply-form" class="apply-form" novalidate>
-    <fieldset class="field" id="f-source">
-      <legend>当社を知ったきっかけ <em>必須</em></legend>
-      <div class="chips">
-        <label><input type="radio" name="source" value="ホリエモンチャンネル"><span>ホリエモンチャンネル</span></label>
-        <label><input type="radio" name="source" value="YouTube"><span>YouTube（上記以外）</span></label>
-        <label><input type="radio" name="source" value="Instagram"><span>Instagram</span></label>
-        <label><input type="radio" name="source" value="TikTok"><span>TikTok</span></label>
-        <label><input type="radio" name="source" value="X(旧Twitter)"><span>X（旧Twitter）</span></label>
-        <label><input type="radio" name="source" value="Google検索・ホームページ"><span>Google検索・ホームページ</span></label>
-        <label><input type="radio" name="source" value="ChatGPTなどのAI"><span>ChatGPTなどのAI</span></label>
-        <label><input type="radio" name="source" value="ご紹介"><span>ご紹介</span></label>
-        <label><input type="radio" name="source" value="メール・DM・お手紙"><span>メール・DM・お手紙</span></label>
-        <label><input type="radio" name="source" value="その他"><span>その他</span></label>
-      </div>
-      <p class="err" hidden>きっかけを1つお選びください。</p>
-    </fieldset>
-
-    <div class="field" id="f-detail" hidden>
-      <label for="detail"><span id="detail-label">くわしく教えてください</span> <small>任意</small></label>
-      <input id="detail" name="detail" type="text" maxlength="200" autocomplete="off">
-    </div>
-
-    <fieldset class="field" id="f-service">
-      <legend>ご相談のサービス <em>必須</em></legend>
-      <div class="chips">
-        <label><input type="radio" name="service" value="AI動画制作（ツイミル）" data-key="tsuimiru"><span>AIショートドラマ・AI動画制作（ツイミル）</span></label>
-        <label><input type="radio" name="service" value="公式LINEの導線設計" data-key="line"><span>公式LINEの導線設計</span></label>
-        <label><input type="radio" name="service" value="人材採用のSNS運用・採用動画" data-key="recruit"><span>人材採用のSNS運用・採用動画</span></label>
-        <label><input type="radio" name="service" value="まだ決めていない" data-key="undecided"><span>まだ決めていない</span></label>
-      </div>
-      <p class="err" hidden>ご相談のサービスをお選びください。</p>
-    </fieldset>
-
+    <p class="apply-line-context"><strong>LINEマーケティングのご相談</strong><span>公式LINEの開設や、いまの配信・予約の見直しからお聞かせください。</span></p>
     <div class="field-row">
       <div class="field" id="f-name">
         <label for="name">お名前 <em>必須</em></label>
@@ -86,6 +54,39 @@
     <div class="field">
       <label for="url">会社・サービス・SNSのURL <small>任意</small></label>
       <input id="url" name="url" type="url" maxlength="300" inputmode="url" autocomplete="url">
+    </div>
+
+    <fieldset class="field" id="f-service">
+      <legend>ご相談のサービス <em>必須</em></legend>
+      <div class="chips">
+        <label><input type="radio" name="service" value="AI動画制作（ツイミル）" data-key="tsuimiru"><span>AIショートドラマ・AI動画制作（ツイミル）</span></label>
+        <label><input type="radio" name="service" value="公式LINEの導線設計" data-key="line"><span>公式LINEの導線設計</span></label>
+        <label><input type="radio" name="service" value="人材採用のSNS運用・採用動画" data-key="recruit"><span>人材採用のSNS運用・採用動画</span></label>
+        <label><input type="radio" name="service" value="まだ決めていない" data-key="undecided"><span>まだ決めていない</span></label>
+      </div>
+      <p class="err" hidden>ご相談のサービスをお選びください。</p>
+    </fieldset>
+
+    <fieldset class="field" id="f-source">
+      <legend>当社を知ったきっかけ <em>必須</em></legend>
+      <div class="chips">
+        <label><input type="radio" name="source" value="ホリエモンチャンネル"><span>ホリエモンチャンネル</span></label>
+        <label><input type="radio" name="source" value="YouTube"><span>YouTube（上記以外）</span></label>
+        <label><input type="radio" name="source" value="Instagram"><span>Instagram</span></label>
+        <label><input type="radio" name="source" value="TikTok"><span>TikTok</span></label>
+        <label><input type="radio" name="source" value="X(旧Twitter)"><span>X（旧Twitter）</span></label>
+        <label><input type="radio" name="source" value="Google検索・ホームページ"><span>Google検索・ホームページ</span></label>
+        <label><input type="radio" name="source" value="ChatGPTなどのAI"><span>ChatGPTなどのAI</span></label>
+        <label><input type="radio" name="source" value="ご紹介"><span>ご紹介</span></label>
+        <label><input type="radio" name="source" value="メール・DM・お手紙"><span>メール・DM・お手紙</span></label>
+        <label><input type="radio" name="source" value="その他"><span>その他</span></label>
+      </div>
+      <p class="err" hidden>きっかけを1つお選びください。</p>
+    </fieldset>
+
+    <div class="field" id="f-detail" hidden>
+      <label for="detail"><span id="detail-label">くわしく教えてください</span> <small>任意</small></label>
+      <input id="detail" name="detail" type="text" maxlength="200" autocomplete="off">
     </div>
 
     <p class="apply-privacy">ご入力いただいた内容は、ご相談への対応のために利用します。<a href="/privacy/">プライバシーポリシー</a></p>
