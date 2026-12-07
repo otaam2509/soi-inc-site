@@ -16,12 +16,12 @@
     if (method) {
       var contact = {method: method, page_path: location.pathname};
       var service = link.getAttribute('data-contact-service');
-      if (service === 'recruit' || service === 'tsuimiru') contact.service = service;
+      if (service === 'recruit' || service === 'tsuimiru' || service === 'sns') contact.service = service;
       window.gtag('event', 'contact_click', contact);
       return;
     }
     if (url.origin !== location.origin || url.pathname === location.pathname) return;
-    var type = /^\/column\/.+/.test(url.pathname) ? 'article' : /^\/(recruit|short-drama|tsuimiru)\//.test(url.pathname) ? 'service' : null;
+    var type = /^\/column\/.+/.test(url.pathname) ? 'article' : /^\/(recruit|short-drama|tsuimiru|sns-marketing)\//.test(url.pathname) ? 'service' : null;
     if (type) window.gtag('event', 'select_content', {content_type: type, item_id: url.pathname, source_path: location.pathname});
   });
 })();

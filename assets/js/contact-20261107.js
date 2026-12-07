@@ -13,6 +13,7 @@
     recruit: 'https://timerex.net/s/otama2509_3ae3/721d36be',
     tsuimiru: 'https://timerex.net/s/otama2509_3ae3/2b3057e4',
     line: 'https://timerex.net/s/otama2509_3ae3/2b3057e4',
+    sns: 'https://timerex.net/s/otama2509_3ae3/2b3057e4',
     undecided: 'https://timerex.net/s/otama2509_3ae3/721d36be'
   };
   var DETAIL_LABEL = {
@@ -37,7 +38,9 @@
   function setError(box, on) { var e = box.querySelector('.err'); if (e) e.hidden = !on; box.classList.toggle('has-error', on); }
 
   var q = new URLSearchParams(location.search);
-  var pre = form.querySelector('input[name="service"][data-key="' + q.get('service') + '"]');
+  var pre = Array.from(form.querySelectorAll('input[name="service"][data-key]')).find(function (input) {
+    return input.getAttribute('data-key') === q.get('service');
+  });
   if (pre) pre.checked = true;
 
   // 流入元(どこから来たお客様か)。DMなどで送るリンクに ?ref=ig-dm のように付ける(2026-11-26)。
@@ -103,12 +106,15 @@
     if (!validate()) return;
     var submit = form.querySelector('.apply-submit'), fail = document.getElementById('submit-error');
     var sourceInput = checked('source'), serviceInput = checked('service');
+    var serviceKey = serviceInput.getAttribute('data-key');
+    // Googleフォームは既存の選択肢だけを受け付けるため、SNSの相談区分は回答本文にも残す。
+    var snsInquiry = serviceKey === 'sns';
     var body = new URLSearchParams();
     body.set(ENTRY.source, sourceInput.value);
-    body.set(ENTRY.service, serviceInput.value);
+    body.set(ENTRY.service, snsInquiry ? 'まだ決めていない' : serviceInput.value);
     body.set(ENTRY.name, val('name'));
     body.set(ENTRY.linename, refLabel ? '流入元:' + refLabel : '未記入');
-    body.set(ENTRY.message, val('message'));
+    body.set(ENTRY.message, snsInquiry ? '【SNSマーケティング】\n' + val('message') : val('message'));
     ['detail', 'email', 'company', 'url'].forEach(function (k) { if (val(k)) body.set(ENTRY[k], val(k)); });
     var notice = {source: sourceInput.value, service: serviceInput.value};
     ['detail', 'name', 'company', 'email', 'message', 'url'].forEach(function (k) { notice[k] = val(k); });
@@ -120,8 +126,8 @@
     fetch(FORM_URL, {method: 'POST', mode: 'no-cors', body: body}).then(function () {
       // 通知の失敗で申し込みを止めない。回答はGoogleフォームに残っている。
       fetch(NOTIFY_URL, {method: 'POST', headers: {'Content-Type': 'text/plain'}, body: JSON.stringify(notice), keepalive: true}).catch(function () {});
-      if (typeof window.gtag === 'function') window.gtag('event', 'inquiry_submit', {source: sourceInput.value, service: serviceInput.getAttribute('data-key'), ref: refKey || '(none)'});
-      showThanks(sourceInput.value, serviceInput.getAttribute('data-key'));
+      if (typeof window.gtag === 'function') window.gtag('event', 'inquiry_submit', {source: sourceInput.value, service: serviceKey, ref: refKey || '(none)'});
+      showThanks(sourceInput.value, serviceKey);
     }).catch(function () {
       submit.disabled = false;
       submit.textContent = '送信して日程を選ぶ';

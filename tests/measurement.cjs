@@ -33,10 +33,14 @@ click('https://lin.ee/SC6LK06', 'line', 'tsuimiru');
 click('https://lin.ee/SC6LK06', 'line', 'private-service-value');
 assert.deepEqual(events.slice(6).map(e => e[2].service), ['recruit', 'tsuimiru', undefined]);
 assert.equal(events.length, 9);
+click('/sns-marketing/');
+click('/contact/?service=sns#apply', 'form', 'sns');
+assert.deepEqual(events.slice(9).map(e => [e[1], e[2].item_id || e[2].service]), [
+  ['select_content', '/sns-marketing/'], ['contact_click', 'sns']]);
 onClick({target: {closest: () => null}});
 scope.window.gtag = undefined;
 click('https://ig.me/m/tsuimiru_aimovie');
-assert.equal(events.length, 9);
+assert.equal(events.length, 11);
 assert.ok(!JSON.stringify(events).includes('private'));
 assert.ok(!JSON.stringify(events).includes('example@example.com'));
 assert.ok(!JSON.stringify(events).includes('generate_lead'));

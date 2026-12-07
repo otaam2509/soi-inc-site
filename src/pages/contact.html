@@ -4,7 +4,7 @@
   "updated": "2026-12-07",
   "crumb": "ご相談・お申し込み",
   "title": "ご相談・お申し込み｜株式会社SOI",
-  "description": "株式会社SOIへのご相談・お申し込みフォームです。AIショートドラマ（ツイミル）、公式LINEの導線設計、人材採用のSNS運用について、1分ほどの入力でオンライン相談の日程まで進めます。"
+  "description": "株式会社SOIへのご相談・お申し込みフォームです。LINEマーケティング、SNSマーケティング、AI動画制作（ツイミル）、採用SNS運用について、フォーム送信後にオンライン相談の日程を選べます。"
 } -->
 <header class="page-hero contact-hero">
   <div class="wrap">
@@ -26,7 +26,9 @@
   </aside>
 
   <form id="apply-form" class="apply-form" novalidate>
-    <p class="apply-line-context"><strong>LINEマーケティングのご相談</strong><span>開設、配信、予約の導線など、いま相談したいことからお聞かせください。</span><a href="/line-marketing/">LINEマーケティングの支援内容を見る</a></p>
+    <p class="apply-service-context apply-line-context"><strong>LINEマーケティングのご相談</strong><span>開設、配信、予約の導線など、いま相談したいことからお聞かせください。</span><a href="/line-marketing/">LINEマーケティングの支援内容を見る</a></p>
+    <p class="apply-service-context apply-sns-context"><strong>SNSマーケティングのご相談</strong><span>運用中のアカウントや伝えたい商品など、分かる範囲からお聞かせください。</span><a href="/sns-marketing/">SNSマーケティングの支援内容を見る</a></p>
+    <p class="apply-service-context apply-tsuimiru-context"><strong>AI動画制作（ツイミル）のご相談</strong><span>商品紹介、SNS広告、ショートドラマなど、検討中の用途からお聞かせください。</span><a href="/tsuimiru/">ツイミルの制作内容を見る</a></p>
     <div class="field-row">
       <div class="field" id="f-name">
         <label for="name">お名前 <em>必須</em></label>
@@ -59,8 +61,9 @@
     <fieldset class="field" id="f-service">
       <legend>ご相談のサービス <em>必須</em></legend>
       <div class="chips">
-        <label><input type="radio" name="service" value="AI動画制作（ツイミル）" data-key="tsuimiru"><span>AIショートドラマ・AI動画制作（ツイミル）</span></label>
         <label><input type="radio" name="service" value="公式LINEの導線設計" data-key="line"><span>LINEマーケティング（構築・運用）</span></label>
+        <label><input type="radio" name="service" value="SNSマーケティング" data-key="sns"><span>SNSマーケティング</span></label>
+        <label><input type="radio" name="service" value="AI動画制作（ツイミル）" data-key="tsuimiru"><span>AI動画制作（ツイミル）</span></label>
         <label><input type="radio" name="service" value="人材採用のSNS運用・採用動画" data-key="recruit"><span>人材採用のSNS運用・採用動画</span></label>
         <label><input type="radio" name="service" value="まだ決めていない" data-key="undecided"><span>まだ決めていない</span></label>
       </div>

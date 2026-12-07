@@ -36,7 +36,11 @@ VERSION = hashlib.sha256(b"".join(p.read_bytes() for p in sorted((ROOT / "assets
                                  if p.suffix in {".css", ".js"} and p not in CORPORATE_ASSETS)).hexdigest()[:12]
 CORPORATE_VERSION = hashlib.sha256(b"".join(p.read_bytes() for p in CORPORATE_ASSETS)).hexdigest()[:12]
 LINE_PATH = "/line-marketing/"
+SNS_PATH = "/sns-marketing/"
+TSUIMIRU_PATH = "/tsuimiru/"
 LINE_CONTACT = "/contact/?service=line#apply"
+SNS_CONTACT = "/contact/?service=sns#apply"
+TSUIMIRU_CONTACT = "/contact/?service=tsuimiru#apply"
 # 相談の窓口=サイトの申込フォーム(/contact/)→そのまま予約カレンダー(TimeRex)。2026-11-08 志弥指示で公式LINE経由をやめた
 # LINE_URL は llms 等の参照用に残すだけ。サイト上のボタンからは使わない
 LINE_URL = "https://lin.ee/TMkuCTn"  # LINE公式マネージャー「友だち追加用URL」(2026-10-20取得)
@@ -64,19 +68,21 @@ CONTACT_TEXT_DEFAULT = ("御社のサイトを拝見して、採用のSNS運用�
 # メニュー(表示名, パス)。ヘッダーとフッターで共通
 MENU = [
     ("LINEマーケティング", LINE_PATH),
+    ("SNSマーケティング", SNS_PATH),
     ("採用SNS運用", "/recruit/"),
     ("AIショートドラマ", "/short-drama/"),
-    ("ツイミル", "/tsuimiru/"),
+    ("AI動画制作（ツイミル）", TSUIMIRU_PATH),
     ("コラム", "/column/"),
     ("会社概要", "/company/"),
 ]
 
 CORPORATE_MENU = [
     ("LINEマーケティング", LINE_PATH),
+    ("SNSマーケティング", SNS_PATH),
+    ("AI動画制作", TSUIMIRU_PATH),
     ("企業情報", "/company/"),
     ("トピックス", "/#topics"),
     ("事業紹介", "/#services"),
-    ("制作事例", "/short-drama/#works"),
 ]
 
 # コラムの分類(キー: 表示名, 関連サービスのパス, 関連サービス名)
@@ -147,6 +153,8 @@ def jsonld(meta, content):
         org["description"] = meta["description"]
         org["hasOfferCatalog"] = {"@type": "OfferCatalog", "name": "サービス", "itemListElement": [
             {"@type": "Offer", "itemOffered": {"@id": SITE + LINE_PATH + "#service"}},
+            {"@type": "Offer", "itemOffered": {"@id": SITE + SNS_PATH + "#service"}},
+            {"@type": "Offer", "itemOffered": {"@id": SITE + TSUIMIRU_PATH + "#service"}},
             {"@type": "Offer", "itemOffered": {"@id": SITE + "/recruit/#service"}},
             {"@type": "Offer", "itemOffered": {"@id": SITE + "/short-drama/#service"}}]}
     graph = [org, {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": "株式会社SOI",
@@ -510,6 +518,7 @@ def build():
             content = content.replace("{{columns:" + key + "}}", article_cards([a for a in arts if a["category"] == key][:3]))
         is_corporate = not meta.get("standalone")
         offers_line = meta["path"] in {"/", LINE_PATH}
+        offers_sns = meta["path"] == SNS_PATH
         is_contact = meta["path"] == "/contact/"
         use_tsuimiru_line = meta.get("contact_channel") == "tsuimiru_line" or meta["path"] == "/short-drama/"
         if offers_line:
@@ -518,6 +527,11 @@ def build():
             contact_actions = f'<a class="cta cta-line" href="{LINE_CONTACT}" data-track="form" data-contact-service="line">LINEの構築・運用を相談する <span aria-hidden="true">↗</span></a>'
             if meta["path"] == "/":
                 contact_actions += '<a class="cta ghost" href="/contact/">その他のご相談</a>'
+            contact_note = "フォーム送信後、オンライン相談の日程をそのまま選べます。"
+        elif offers_sns:
+            contact_heading = "SNSマーケティングをご相談ください。"
+            contact_text = "投稿したいテーマが決まっていない場合もご相談いただけます。事業の内容と、いま困っていることをお聞かせください。"
+            contact_actions = f'<a class="cta cta-line" href="{SNS_CONTACT}" data-track="form" data-contact-service="sns">SNSマーケティングを相談する <span aria-hidden="true">↗</span></a>'
             contact_note = "フォーム送信後、オンライン相談の日程をそのまま選べます。"
         elif meta.get("contact_channel") == "service_choice":
             contact_heading = meta.get("contact_heading", "目的に合う窓口へ、ご相談ください")
@@ -535,10 +549,14 @@ def build():
             contact_actions = f'<a class="cta cta-line" href="/contact/?service=recruit" data-track="form" data-contact-service="recruit">{{{{icon:chat}}}}相談を申し込む</a><a class="cta ghost" href="{mailto(meta.get("mail_service", "人材採用のSNS運用／AIショートドラマ"))}" data-track="mail">メールで相談する</a>'
             contact_note = '1分ほどのフォームに答えると、そのままオンライン面談の日程を選べます。<br>メールの場合は info@soi-co-ltd.com へ'
         # 上部の「相談する」=申込フォームへ直行(2026-11-08 志弥指示)。ページに合わせてサービスを選んだ状態で開く
+        header_cta_label = "相談する"
+        header_service = ""
         if offers_line:
-            header_cta = LINE_CONTACT
+            header_cta, header_cta_label, header_service = LINE_CONTACT, "LINEを相談", "line"
+        elif offers_sns:
+            header_cta, header_cta_label, header_service = SNS_CONTACT, "SNSを相談", "sns"
         elif is_contact:
-            header_cta = "#apply"
+            header_cta, header_cta_label = "#apply", "相談フォームへ"
         elif use_tsuimiru_line:
             header_cta = "/contact/?service=tsuimiru"
         elif meta["path"].startswith("/recruit"):
@@ -548,8 +566,8 @@ def build():
         html_out = content if meta.get("standalone") else layout
         repl = {
             "header_cta": header_cta,
-            "header_cta_label": "LINEを相談" if offers_line else ("相談フォームへ" if is_contact else "相談する"),
-            "header_cta_attrs": ' data-contact-service="line"' if offers_line else "",
+            "header_cta_label": header_cta_label,
+            "header_cta_attrs": f' data-contact-service="{header_service}"' if header_service else "",
             "corporate_styles": f'<link rel="stylesheet" href="/assets/css/corporate.css?v={CORPORATE_VERSION}">\n' if is_corporate else "",
             "theme_color": "#f6faf4",
             "site_verification": '<meta name="msvalidate.01" content="2CEEE1AB3468FF6B339F1006A1F6DBF5">' if meta['path'] == '/' else '',
@@ -579,6 +597,7 @@ def build():
         # 本文(content)の中の {{version}} は上の順番だと残るので、最後にもう一度埋める
         html_out = html_out.replace("{{version}}", VERSION).replace("{{corporate_version}}", CORPORATE_VERSION)
         html_out = html_out.replace("{{line_contact}}", LINE_CONTACT)
+        html_out = html_out.replace("{{sns_contact}}", SNS_CONTACT).replace("{{tsuimiru_contact}}", TSUIMIRU_CONTACT)
         html_out = re.sub(r"\{\{icon:(\w+)\}\}", lambda m: f'<svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#{m.group(1)}"/></svg>', html_out)
         dst = out_path(meta, src)
         dst.parent.mkdir(parents=True, exist_ok=True)
