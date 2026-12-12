@@ -124,6 +124,15 @@ CATEGORIES = {
     "general": ("SNS・動画運用", "/", "株式会社SOIのサービス"),
 }
 
+def read_page(path):
+    text = path.read_text(encoding="utf-8")
+    m = re.match(r"\s*<!--page\s*(\{.*?\})\s*-->\s*", text, re.S)
+    if not m:
+        sys.exit(f"{path.name}: 先頭に <!--page {{...}} --> がありません")
+    meta = json.loads(m.group(1))
+    return meta, text[m.end():]
+
+
 ORG = {
     "@type": "Organization",
     "@id": SITE + "/#org",
@@ -137,7 +146,8 @@ ORG = {
     "foundingDate": "2024-09-12",
     "identifier": {"@type": "PropertyValue", "propertyID": "法人番号", "value": "6010703007351"},
     "areaServed": {"@type": "Country", "name": "日本"},
-    "description": "東京・品川の映像制作会社。現場で撮影する人材採用のSNS運用と、AIで作る商品のショートドラマを、企画・制作から投稿・運用まで一式で手がける。",
+    # 会社説明はトップを参照し、下層ページとの更新漏れを防ぐ。
+    "description": read_page(ROOT / "src/pages/index.html")[0]["description"],
     "address": {
         "@type": "PostalAddress",
         "postalCode": "142-0041",
@@ -150,15 +160,6 @@ ORG = {
                 "jobTitle": "代表取締役", "url": SITE + "/company/#about"},
     "knowsAbout": ["採用動画", "人材採用のSNS運用", "縦型ショート動画", "AIショートドラマ", "映像制作", "公式LINE運用"],
 }
-
-
-def read_page(path):
-    text = path.read_text(encoding="utf-8")
-    m = re.match(r"\s*<!--page\s*(\{.*?\})\s*-->\s*", text, re.S)
-    if not m:
-        sys.exit(f"{path.name}: 先頭に <!--page {{...}} --> がありません")
-    meta = json.loads(m.group(1))
-    return meta, text[m.end():]
 
 
 def strip_tags(s):
@@ -182,7 +183,6 @@ def jsonld(meta, content):
         org["description"] = meta["org_description"]
         org["knowsAbout"] = [k for k in org["knowsAbout"] if "AI" not in k]
     if meta["path"] == "/":
-        org["description"] = meta["description"]
         org["hasOfferCatalog"] = {"@type": "OfferCatalog", "name": "サービス", "itemListElement": [
             {"@type": "Offer", "itemOffered": {"@id": SITE + LINE_PATH + "#service"}},
             {"@type": "Offer", "itemOffered": {"@id": SITE + SNS_PATH + "#service"}},

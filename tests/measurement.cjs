@@ -37,10 +37,15 @@ click('/sns-marketing/');
 click('/contact/?service=sns#apply', 'form', 'sns');
 assert.deepEqual(events.slice(9).map(e => [e[1], e[2].item_id || e[2].service]), [
   ['select_content', '/sns-marketing/'], ['contact_click', 'sns']]);
+scope.location = new URL('https://soi-co-ltd.com/column/line-contact-measurement/?private_query=excluded');
+click('/line-marketing/?private_query=excluded');
+assert.deepEqual(JSON.parse(JSON.stringify(events[11])), ['event', 'select_content', {
+  content_type: 'service', item_id: '/line-marketing/', source_path: '/column/line-contact-measurement/'
+}]);
 onClick({target: {closest: () => null}});
 scope.window.gtag = undefined;
 click('https://ig.me/m/tsuimiru_aimovie');
-assert.equal(events.length, 11);
+assert.equal(events.length, 12);
 assert.ok(!JSON.stringify(events).includes('private'));
 assert.ok(!JSON.stringify(events).includes('example@example.com'));
 assert.ok(!JSON.stringify(events).includes('generate_lead'));

@@ -21,7 +21,7 @@
       return;
     }
     if (url.origin !== location.origin || url.pathname === location.pathname) return;
-    var type = /^\/column\/.+/.test(url.pathname) ? 'article' : /^\/(recruit|short-drama|tsuimiru|sns-marketing)\//.test(url.pathname) ? 'service' : null;
+    var type = /^\/column\/.+/.test(url.pathname) ? 'article' : /^\/(recruit|short-drama|tsuimiru|sns-marketing|line-marketing)\//.test(url.pathname) ? 'service' : null;
     if (type) window.gtag('event', 'select_content', {content_type: type, item_id: url.pathname, source_path: location.pathname});
   });
 })();
